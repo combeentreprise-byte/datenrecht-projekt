@@ -12,7 +12,7 @@
   --focus: #2b8be6;
   --radius: 14px;
   --gutter: 1.25rem;
-  --content-width: 44rem;
+  --content-width: 72rem;   /* maximale Inhaltsbreite (Laptop) */
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -87,13 +87,13 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
+/* Volle Breite: Titel ganz links, Burger-Menü ganz rechts */
 .site-header__inner {
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: 1.25rem var(--gutter);
+  padding: 0.75rem var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -278,7 +278,7 @@ a {
   width: 100%;
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0.5rem var(--gutter) 2rem;
+  padding: 2rem var(--gutter) 3rem;
 }
 
 /* ---------------------------------------------------------
@@ -316,13 +316,93 @@ a {
   font-size: 0.95rem;
 }
 
+/* ---------------------------------------------------------
+   Screenshots im Handy-Rahmen (Startseite)
+   --------------------------------------------------------- */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Titel unten bündig, damit die Rahmen auf einer Linie starten,
+   auch wenn ein Titel zweizeilig ist */
+.screen__title {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.phone-frame {
+  width: 100%;
+  max-width: 17rem;
+  overflow: hidden;
+  border: 10px solid #1c1c1e;
+  border-radius: 2.25rem;
+  background: #1c1c1e;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.phone-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.6rem;
+}
+
+/* Schmale Bildschirme: Screenshots untereinander */
+@media (max-width: 640px) {
+  .screens {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ---------------------------------------------------------
+   Button (wie "Submit entry" im App-Screenshot)
+   --------------------------------------------------------- */
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.button {
+  display: inline-block;
+  width: 100%;
+  max-width: 22rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.button:hover {
+  background: #11579b;
+}
+
 /* =========================================================
    Untere Leiste (rechtliche Seiten)
    ========================================================= */
+/* Steht am Seitenende (nicht fixiert) – sichtbar erst nach dem Runterscrollen */
 .legal-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
   border-top: 1px solid var(--border);
   background: var(--surface);
   padding-bottom: env(safe-area-inset-bottom);
@@ -358,15 +438,17 @@ a {
   font-weight: 700;
 }
 
-/* Schmale Bildschirme: 2 × 2 Raster */
+/* Schmale Bildschirme: rechtsbündig untereinander */
 @media (max-width: 640px) {
   .legal-bar__list {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    justify-items: end;
     gap: 0;
+    padding: 0.5rem var(--gutter);
   }
 
   .legal-bar__list a {
-    padding: 0.55rem 0.25rem;
-    font-size: 0.85rem;
+    padding: 0.5rem 0;
+    text-align: right;
   }
 }
