@@ -398,6 +398,180 @@ a {
   background: #11579b;
 }
 
+button.button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   Abo-Auswahl (Abonnements-Seite)
+   --------------------------------------------------------- */
+.plan {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.plan__title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.plan__lead {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Liste mit grünen Häkchen */
+.checklist {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.checklist li::before {
+  content: "✓";
+  content: "✓" / ""; /* Screenreader lesen das Häkchen nicht vor */
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #1f8a4c;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.plan-options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.plan-options__legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+
+.plan-options__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.plan-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.9rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.plan-option:hover {
+  border-color: var(--blue);
+}
+
+.plan-option__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.plan-option__price {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Ausgewählte Option */
+.plan-option:has(input:checked) {
+  border: 2px solid var(--blue);
+  padding: calc(0.9rem - 1px) calc(0.5rem - 1px);
+}
+
+.plan-option:has(input:checked) .plan-option__name {
+  color: var(--blue);
+}
+
+/* Tastaturfokus sichtbar machen (das Radio selbst ist versteckt) */
+.plan-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.plan__note {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.plan__submit {
+  width: 100%;
+  max-width: none;
+  margin-top: 2rem;
+}
+
+.plan__fineprint {
+  margin: 0.6rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Preis im Button und in der Bestätigung je nach Auswahl */
+body:has(#abo-jaehrlich:checked) .nur-monatlich,
+body:has(#abo-monatlich:checked) .nur-jaehrlich {
+  display: none;
+}
+
+/* Bestätigungsfenster des Testkaufs */
+.dialog {
+  width: min(24rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.dialog__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.dialog p {
+  margin: 0 0 1.25rem;
+}
+
+.dialog .button {
+  max-width: none;
+}
+
 /* =========================================================
    Untere Leiste (rechtliche Seiten)
    ========================================================= */

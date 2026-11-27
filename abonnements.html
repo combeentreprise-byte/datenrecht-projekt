@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abonnements | Skyline - Split Trip Costs</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
@@ -22,7 +24,8 @@
     <nav class="side-menu" id="hauptmenu" popover aria-label="Hauptmenü">
       <div class="side-menu__head">
         <p class="side-menu__title">Menü</p>
-        <button class="close-button" type="button" popovertarget="hauptmenu" popovertargetaction="hide" aria-label="Menü schließen">&times;</button>
+        <button class="close-button" type="button" popovertarget="hauptmenu" popovertargetaction="hide"
+          aria-label="Menü schließen">&times;</button>
       </div>
       <ul class="side-menu__list">
         <li><a href="index.html">Home</a></li>
@@ -34,7 +37,58 @@
   </header>
 
   <main class="site-main" id="inhalt">
-    <!-- Inhalt hier einfügen -->
+    <section class="plan">
+      <h1 class="plan__title">Wähle dein Abo</h1>
+      <p class="plan__lead">Ein Abo, das dich dauerhaft freischaltet.</p>
+
+      <ul class="checklist">
+        <li>Jederzeit kündbar.</li>
+        <li>Wir benachrichtigen dich zwei Tage vor der Verlängerung.</li>
+      </ul>
+
+      <form class="plan__form" action="#">
+        <fieldset class="plan-options">
+          <legend class="plan-options__legend">Laufzeit</legend>
+
+          <div class="plan-options__grid">
+            <label class="plan-option">
+              <input class="visually-hidden" type="radio" name="laufzeit" value="monatlich" id="abo-monatlich">
+              <span class="plan-option__name">Monatlich</span>
+              <span class="plan-option__price">3,99 € / Monat</span>
+            </label>
+
+            <label class="plan-option">
+              <input class="visually-hidden" type="radio" name="laufzeit" value="jaehrlich" id="abo-jaehrlich" checked>
+              <span class="plan-option__name">Jährlich</span>
+              <span class="plan-option__price">29,99 € / Jahr</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="plan__note">Verlängert sich, bis du kündigst. Mit dem Jahresabo sparst du 37 % gegenüber dem
+          Monatsabo.</p>
+        <p class="plan__note">Ein Abo gilt nur für dich. Es schaltet dich in jeder Gruppe frei, ab sofort.</p>
+
+        <button class="button plan__submit" type="button" popovertarget="kauf-bestaetigt">
+          Abonnieren ·
+          <span class="nur-monatlich">3,99 € / Monat</span>
+          <span class="nur-jaehrlich">29,99 € / Jahr</span>
+        </button>
+        <p class="plan__fineprint">Kostenloser Testkauf – es wird nichts berechnet.</p>
+      </form>
+    </section>
+
+    <!-- Bestätigung des Testkaufs (Mock, es passiert nichts) -->
+    <div class="dialog" id="kauf-bestaetigt" popover role="dialog" aria-labelledby="kauf-titel">
+      <h2 class="dialog__title" id="kauf-titel">Testkauf abgeschlossen</h2>
+      <p>
+        Du hast das
+        <strong class="nur-monatlich">Monatsabo (3,99 € / Monat)</strong>
+        <strong class="nur-jaehrlich">Jahresabo (29,99 € / Jahr)</strong>
+        abgeschlossen. Das war nur ein Test – es wurde nichts berechnet.
+      </p>
+      <button class="button" type="button" popovertarget="kauf-bestaetigt" popovertargetaction="hide">OK</button>
+    </div>
   </main>
 
   <footer class="legal-bar">
@@ -48,4 +102,5 @@
     </nav>
   </footer>
 </body>
+
 </html>
