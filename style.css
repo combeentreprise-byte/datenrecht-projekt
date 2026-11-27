@@ -1,0 +1,372 @@
+/* =========================================================
+   Grundwerte (Farben, Abstände, Schrift)
+   ========================================================= */
+:root {
+  --bg: #f2f2f2;            /* hellgrauer App-Hintergrund */
+  --surface: #ffffff;       /* Karten, Leisten, Menü */
+  --border: #dcdcdc;
+  --text: #1c1c1e;
+  --text-muted: #5f6b7a;
+  --blue: #1668b8;          /* Akzentfarbe (Links, aktive Seite) */
+  --blue-soft: #e5f0fb;     /* Hintergrund der aktiven Menüseite */
+  --focus: #2b8be6;
+  --radius: 14px;
+  --gutter: 1.25rem;
+  --content-width: 44rem;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--blue);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Nur für Screenreader sichtbar */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Zum Inhalt springen" – erscheint nur bei Tastaturfokus */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* =========================================================
+   Kopfzeile
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+}
+
+.site-header__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+/* Hamburger-Button */
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  background: var(--blue-soft);
+}
+
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 1.5rem;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.burger {
+  position: relative;
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.burger::before {
+  top: -7px;
+}
+
+.burger::after {
+  top: 7px;
+}
+
+/* =========================================================
+   Seitenmenü (natives HTML-Popover, kein JavaScript)
+   ========================================================= */
+.side-menu {
+  /* Popover-Standardwerte des Browsers überschreiben */
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(22rem, 85vw);
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+
+  /* Einblende-Animation */
+  transform: translateX(100%);
+  transition:
+    transform 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.side-menu:popover-open {
+  transform: translateX(0);
+}
+
+@starting-style {
+  .side-menu:popover-open {
+    transform: translateX(100%);
+  }
+}
+
+.side-menu::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.side-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+
+.side-menu__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.close-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--blue);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  background: var(--blue-soft);
+}
+
+.side-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.side-menu__list a {
+  display: block;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.side-menu__list a:hover {
+  background: var(--bg);
+}
+
+/* Aktuelle Seite hervorheben */
+.side-menu__list a[aria-current="page"] {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Mobile: Menü nimmt die ganze Breite ein */
+@media (max-width: 600px) {
+  .side-menu {
+    width: 100%;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-menu {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Hauptbereich
+   ========================================================= */
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0.5rem var(--gutter) 2rem;
+}
+
+/* ---------------------------------------------------------
+   Bausteine für deinen Inhalt (im Stil des Screenshots)
+
+   <article class="card">
+     <div class="image-placeholder">Bild</div>
+     <div class="card__body"><h2 class="card__title">Titel</h2></div>
+   </article>
+   --------------------------------------------------------- */
+.card {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card__body {
+  padding: 1.25rem 2rem;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 6;
+  background: #e2f3ec;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   Untere Leiste (rechtliche Seiten)
+   ========================================================= */
+.legal-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.legal-bar__list {
+  list-style: none;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0.4rem 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+}
+
+.legal-bar__list a {
+  display: block;
+  padding: 0.7rem 0.25rem;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  hyphens: auto;
+  text-decoration: none;
+}
+
+.legal-bar__list a:hover {
+  color: var(--blue);
+}
+
+.legal-bar__list a[aria-current="page"] {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Schmale Bildschirme: 2 × 2 Raster */
+@media (max-width: 640px) {
+  .legal-bar__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  .legal-bar__list a {
+    padding: 0.55rem 0.25rem;
+    font-size: 0.85rem;
+  }
+}
