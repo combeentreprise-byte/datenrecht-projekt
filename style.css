@@ -2,17 +2,22 @@
    Grundwerte (Farben, Abstände, Schrift)
    ========================================================= */
 :root {
-  --bg: #f2f2f2;            /* hellgrauer App-Hintergrund */
-  --surface: #ffffff;       /* Karten, Leisten, Menü */
+  --bg: #f2f2f2;
+  /* hellgrauer App-Hintergrund */
+  --surface: #ffffff;
+  /* Karten, Leisten, Menü */
   --border: #dcdcdc;
   --text: #1c1c1e;
   --text-muted: #5f6b7a;
-  --blue: #1668b8;          /* Akzentfarbe (Links, aktive Seite) */
-  --blue-soft: #e5f0fb;     /* Hintergrund der aktiven Menüseite */
+  --blue: #1668b8;
+  /* Akzentfarbe (Links, aktive Seite) */
+  --blue-soft: #e5f0fb;
+  /* Hintergrund der aktiven Menüseite */
   --focus: #2b8be6;
   --radius: 14px;
   --gutter: 1.25rem;
-  --content-width: 72rem;   /* maximale Inhaltsbreite (Laptop) */
+  --content-width: 72rem;
+  /* maximale Inhaltsbreite (Laptop) */
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -404,6 +409,38 @@ button.button {
   cursor: pointer;
 }
 
+/* karte für die marken */
+
+.trademark-section {
+  max-width: 50rem;
+}
+
+.trademark {
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.trademark-name {
+  margin: 0;
+  padding: 5rem 1rem;
+  color: var(--blue);
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.trademark-footer {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
 /* ---------------------------------------------------------
    Abo-Auswahl (Abonnements-Seite)
    --------------------------------------------------------- */
@@ -444,7 +481,8 @@ button.button {
 
 .checklist li::before {
   content: "✓";
-  content: "✓" / ""; /* Screenreader lesen das Häkchen nicht vor */
+  content: "✓" / "";
+  /* Screenreader lesen das Häkchen nicht vor */
   position: absolute;
   left: 0;
   top: 0.1em;
