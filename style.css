@@ -354,6 +354,121 @@ select {
 }
 
 /* ---------------------------------------------------------
+   Infobox zur Abgabe (Startseite)
+   Bewusst anders gestaltet (gelb, gestrichelt), damit klar ist,
+   dass sie nicht zur eigentlichen Website gehört.
+   --------------------------------------------------------- */
+.infobox {
+  /* erlaubt Animationen zwischen festen Werten und auto/fit-content */
+  interpolate-size: allow-keywords;
+  --infobox-dauer: 0.4s;
+  --infobox-kurve: cubic-bezier(0.4, 0, 0.2, 1);
+
+  width: 100%;
+  margin-bottom: 2rem;
+  border: 2px dashed #c99a06;
+  border-radius: var(--radius);
+  background: #fff8db;
+  color: #3d3200;
+  font-size: 0.9rem;
+  transition:
+    width var(--infobox-dauer) var(--infobox-kurve),
+    margin-bottom var(--infobox-dauer) var(--infobox-kurve),
+    border-width var(--infobox-dauer) var(--infobox-kurve);
+}
+
+/* Inhalt gleitet beim Auf- und Zuklappen weich auf bzw. zu */
+.infobox details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  opacity: 0;
+  transition:
+    block-size var(--infobox-dauer) var(--infobox-kurve),
+    opacity var(--infobox-dauer) var(--infobox-kurve),
+    content-visibility var(--infobox-dauer) allow-discrete;
+}
+
+.infobox details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Titelzeile = Klickfläche zum Auf- und Zuklappen (natives <details>) */
+.infobox__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: calc(var(--radius) - 2px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  list-style: none;
+  cursor: pointer;
+  transition:
+    padding var(--infobox-dauer) var(--infobox-kurve),
+    font-size var(--infobox-dauer) var(--infobox-kurve),
+    background 0.15s ease;
+}
+
+.infobox__title::-webkit-details-marker {
+  display: none;
+}
+
+/* Pfeil rechts – zeigt nach unten (zu) bzw. oben (offen) */
+.infobox__title::after {
+  content: "▾";
+  content: "▾" / "";
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform var(--infobox-dauer) var(--infobox-kurve);
+}
+
+.infobox details[open] > .infobox__title::after {
+  transform: rotate(180deg);
+}
+
+.infobox__title:hover {
+  background: rgba(201, 154, 6, 0.12);
+}
+
+.infobox__body {
+  padding: 0 1.25rem 1rem;
+}
+
+.infobox__body p {
+  margin: 0 0 0.5rem;
+}
+
+.infobox__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Eingeklappt: nur so breit wie der Titel, kompakter und dezenter */
+.infobox:has(details:not([open])) {
+  width: fit-content;
+  margin-bottom: 1.25rem;
+  border-width: 1px;
+}
+
+.infobox details:not([open]) > .infobox__title {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.7rem;
+}
+
+/* Wer im System "Bewegung reduzieren" eingestellt hat, bekommt keine Animation */
+@media (prefers-reduced-motion: reduce) {
+  .infobox,
+  .infobox__title,
+  .infobox__title::after,
+  .infobox details::details-content {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------
    Screenshots im Handy-Rahmen (Startseite)
    --------------------------------------------------------- */
 .screens {
