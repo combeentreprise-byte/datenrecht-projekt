@@ -1,4 +1,24 @@
 /* =========================================================
+   Schrift: DM Sans (selbst gehostet, kein Abruf bei Google)
+   Lizenz: SIL Open Font License 1.1
+   ========================================================= */
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 1000;  /* variable Schrift: alle Stärken in einer Datei */
+  font-style: normal;
+  font-display: swap;     /* Text sofort sichtbar, Schrift wird nachgeladen */
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/DMSans-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: italic;     /* wird für <em>, <i> und font-style: italic verwendet */
+  font-display: swap;
+}
+
+/* =========================================================
    Grundwerte (Farben, Abstände, Schrift)
    ========================================================= */
 :root {
@@ -20,7 +40,7 @@
   /* maximale Inhaltsbreite (Laptop) */
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -33,6 +53,10 @@
 }
 
 html {
+  /* Grundschriftgröße: 112.5 % = 18px statt 16px.
+     In Prozent, damit die Schriftgröße-Einstellung des Browsers respektiert wird.
+     Alle rem-Werte (Überschriften, Buttons, Abstände) wachsen mit. */
+  font-size: 112.5%;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -48,6 +72,14 @@ body {
 
 a {
   color: var(--blue);
+}
+
+/* Formularelemente übernehmen sonst nicht die Seitenschrift */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 :focus-visible {
@@ -352,7 +384,7 @@ a {
 
 .phone-frame {
   width: 100%;
-  max-width: 17rem;
+  max-width: 15rem;  /* ≈ 270px, gleiche Größe wie vor der Schriftvergrößerung */
   overflow: hidden;
   border: 10px solid #1c1c1e;
   border-radius: 2.25rem;
