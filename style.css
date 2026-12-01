@@ -611,6 +611,114 @@ body:has(#abo-monatlich:checked) .nur-jaehrlich {
 }
 
 /* =========================================================
+   Cookie-Pop-up (wird von cookies.js eingefügt)
+   ========================================================= */
+.cookie-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+}
+
+.cookie-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.cookie__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+.cookie__text {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.cookie-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.cookie-option input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--blue);
+}
+
+.cookie-option label {
+  display: grid;
+  gap: 0.2rem;
+  cursor: pointer;
+}
+
+.cookie-option input:disabled + label {
+  cursor: default;
+}
+
+.cookie-option__name {
+  font-weight: 600;
+}
+
+.cookie-option__badge {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cookie-option__desc {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Alle drei Buttons gleich gestaltet – keine Option wird optisch bevorzugt */
+.cookie-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.cookie-button {
+  padding: 0.8rem 0.5rem;
+  border: 2px solid var(--blue);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--blue);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-button:hover {
+  background: var(--blue-soft);
+}
+
+@media (max-width: 560px) {
+  .cookie-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
    Untere Leiste (rechtliche Seiten)
    ========================================================= */
 /* Steht am Seitenende (nicht fixiert) – sichtbar erst nach dem Runterscrollen */
